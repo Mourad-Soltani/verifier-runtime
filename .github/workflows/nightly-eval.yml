@@ -1,0 +1,21 @@
+name: nightly-eval
+on:
+  schedule: [{cron: "0 6 * * *"}]
+
+jobs:
+  eval:
+    if: ${{ vars.CURRENT_GATE != 'step0' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mikefarah/yq@v4
+      - id: gate
+        run: echo "current=$(yq '.current' gates.yaml)" >> $GITHUB_OUTPUT
+      - if: ${{ steps.gate.outputs.current == 'step0' }}
+        run: |
+          echo "nightly-eval SKIPPED: gate=step0 (no verifier)"
+          exit 0
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -e ".[dev]"
+      - run: python evals/harness.py --nightly

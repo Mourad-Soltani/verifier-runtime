@@ -1,0 +1,63 @@
+# Canonical status vocabulary — matches step0 memo verdicts exactly.
+# Allowed: candidate | go | reframe | deferred | no-go | pilot1 | pilot1_pass | pilot1_fail | certified
+
+types:
+  code_diff:
+    status: candidate
+    annotators: crowd
+    budget_usd: 6000
+    kappa_pairwise: null
+    kappa_panel: null
+    ceiling_label_target: null
+    ceiling_panel_target: null
+    adjudication_resolution_rate: null
+    memo_path: null
+    annotator_creds: null
+
+  compliance_structured:
+    status: candidate
+    annotators: crowd
+    budget_usd: 6000
+    kappa_pairwise: null
+    kappa_panel: null
+    ceiling_label_target: null
+    ceiling_panel_target: null
+    adjudication_resolution_rate: null
+    memo_path: null
+    annotator_creds: null
+
+  legal_clause:
+    status: candidate
+    annotators: expert
+    budget_usd: 60000
+    kappa_pairwise: null
+    kappa_panel: null
+    ceiling_label_target: null
+    ceiling_panel_target: null
+    adjudication_resolution_rate: null
+    memo_path: null
+    annotator_creds: null
+
+  medical_review:
+    status: candidate
+    annotators: expert
+    budget_usd: 60000
+    kappa_pairwise: null
+    kappa_panel: null
+    ceiling_label_target: null
+    ceiling_panel_target: null
+    adjudication_resolution_rate: null
+    memo_path: null
+    annotator_creds: null
+
+  research_synthesis:
+    status: candidate
+    annotators: expert
+    budget_usd: 60000
+    kappa_pairwise: null
+    kappa_panel: null
+    ceiling_label_target: null
+    ceiling_panel_target: null
+    adjudication_resolution_rate: null
+    memo_path: null
+    annotator_creds: null

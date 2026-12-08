@@ -1,0 +1,28 @@
+name: daily-digest
+on:
+  push:
+    branches: [main]
+  schedule: [{cron: "0 22 * * *"}]
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: collect journal trailers from last 24h
+        run: |
+          git log --since="24 hours ago" --format='%ai|%an|%B' \
+            | python scripts/parse_journal.py > /tmp/journal.jsonl
+      - name: post digest
+        env:
+          DIGEST_WEBHOOK: ${{ secrets.DIGEST_WEBHOOK }}
+        run: |
+          if [ -s /tmp/journal.jsonl ]; then
+            python scripts/post_digest.py --in /tmp/journal.jsonl \
+              --webhook "$DIGEST_WEBHOOK"
+          else
+            echo "digest: no journal trailers in window" >&2
+            python scripts/post_digest.py --silent-alert \
+              --webhook "$DIGEST_WEBHOOK"
+          fi
