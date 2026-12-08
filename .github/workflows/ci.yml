@@ -1,0 +1,52 @@
+name: ci
+on: [pull_request]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      current: ${{ steps.gate.outputs.current }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mikefarah/yq@v4
+      - name: read gate
+        id: gate
+        run: echo "current=$(yq '.current' gates.yaml)" >> $GITHUB_OUTPUT
+      - name: gate path check
+        run: |
+          git diff --name-only origin/main...HEAD | \
+            python scripts/check_gate_paths.py \
+              --gate ${{ steps.gate.outputs.current }} --stdin
+      - name: type gate check
+        run: |
+          git diff --name-only origin/main...HEAD | \
+            python scripts/check_type_gate.py --stdin
+      - name: stub check (skipped if label present)
+        if: ${{ !contains(github.event.pull_request.labels.*.name, 'stub') }}
+        run: |
+          python scripts/check_no_stub_in_src.py --strict \
+            $(git diff --name-only origin/main...HEAD | grep '^src/' || true)
+
+  invariants:
+    runs-on: ubuntu-latest
+    needs: gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: pytest tests/invariants/ -v --timeout=300
+        env:
+          GATE_CURRENT: ${{ needs.gate.outputs.current }}
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: mypy src/ --ignore-missing-imports
