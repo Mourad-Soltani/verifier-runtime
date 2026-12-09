@@ -26,6 +26,8 @@ gates:
       - tests/
       - src/verifier_runtime/__init__.py
       - src/verifier_runtime/cascade/
+      - src/verifier_runtime/goldset/
+      - src/verifier_runtime/rollback/
     forbidden_paths:
       - src/verifier_runtime/routing/
       - src/verifier_runtime/continual/
