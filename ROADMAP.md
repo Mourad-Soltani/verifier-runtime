@@ -16,3 +16,7 @@ must also touch ROADMAP.md).
 No dates. A gate opens when its requirements are met, not when the calendar says.
 
 *step0 allowed_paths amended by ADR-0013 to include `src/verifier_runtime/goldset/` and `src/verifier_runtime/rollback/`. The `requires` list is unchanged.*
+
+*step0 measurement begins on types with `sample_source` set in
+types.yaml per ADR-0014. Types marked `awaiting_source` do not
+enter step0 until a source is named via ADR amendment.*

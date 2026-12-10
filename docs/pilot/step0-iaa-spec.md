@@ -6,9 +6,15 @@ verifier precision above target, before adjudication spend on pilot1.
 Cheapest gate in the plan.
 
 ## Sample
-200 examples per type, drawn from real deployment distribution.
-No synthetic, no curated "clean" examples — kappa must reflect the
-distribution the verifier will face.
+200 examples per type, drawn from the type's `sample_source` as named
+in ADR-0014. No synthetic, no curated "clean" examples — kappa must
+reflect the source distribution the verifier will face.
+
+The source is a *proxy* for real deployment distribution, not the real
+distribution itself. Step0 verdicts apply to the named proxy. Pilot1's
+likelihood model re-measures on real deployment distribution before
+certification.
+
 
 ## Annotators
 2 independent, blind to model output and to each other. Domain-
@@ -26,6 +32,9 @@ irreducible disagreement.
 - One-paragraph rationale
 
 ## Decision
+Types with `status: awaiting_source` do not enter step0. They enter
+when a source is named via ADR amendment.
+
 - Go: ceiling < 1e-4 under at least one target framing
 - Reframe: label-target fails, panel-target passes → reformulate certification target, proceed
 - Deferred: CI straddles 1e-3 or 1e-4 — not cleared, enters pilot1 tightening

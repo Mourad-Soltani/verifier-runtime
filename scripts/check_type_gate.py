@@ -6,8 +6,12 @@ Rule:
   evals/suites/<type>/** is allowed only if that type's status is in
   {go, reframe, deferred, pilot1, pilot1_pass, certified}.
 
-  Additionally: a type whose status is NOT "candidate" must have
-  all evidence fields populated and its step0 memo present on disk.
+  Additionally: a type whose status is NOT "candidate" and NOT
+  "awaiting_source" must have all evidence fields populated and its
+  step0 memo present on disk.
+
+  ADR-0014: awaiting_source requires sample_source null; any other
+  non-candidate status requires sample_source set.
 """
 import argparse
 import os
@@ -39,9 +43,28 @@ def main():
     with open("types.yaml") as f:
         types = yaml.safe_load(f)["types"]
 
+    # ADR-0014: sample_source consistency with status
     for name, t in types.items():
         status = t.get("status", "candidate")
-        if status == "candidate":
+        if status == "awaiting_source":
+            if t.get("sample_source") is not None:
+                print(
+                    f"FAIL types.yaml: {name} status=awaiting_source but "
+                    f"sample_source is set (ADR-0014)",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+        elif status != "candidate" and t.get("sample_source") is None:
+            print(
+                f"FAIL types.yaml: {name} status={status} requires "
+                f"sample_source (ADR-0014)",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+
+    for name, t in types.items():
+        status = t.get("status", "candidate")
+        if status in ("candidate", "awaiting_source"):
             continue
         for field in REQUIRED_ON_VERDICT:
             if t.get(field) is None:
