@@ -1,11 +1,13 @@
 # Canonical status vocabulary — matches step0 memo verdicts exactly.
-# Allowed: candidate | go | reframe | deferred | no-go | pilot1 | pilot1_pass | pilot1_fail | certified
+# Allowed: awaiting_source | candidate | go | reframe | deferred | no-go | pilot1 | pilot1_pass | pilot1_fail | certified
 
 types:
   code_diff:
     status: candidate
     annotators: crowd
     budget_usd: 6000
+    sample_source: github_prs_with_review_verdict
+    sample_source_caveat: "Public repo distribution; enterprise skews differently (ADR-0014)"
     kappa_pairwise: null
     kappa_panel: null
     ceiling_label_target: null
@@ -18,6 +20,8 @@ types:
     status: candidate
     annotators: crowd
     budget_usd: 6000
+    sample_source: sec_edgar_with_comment_letters
+    sample_source_caveat: "Formal SEC process; internal review less formal (ADR-0014)"
     kappa_pairwise: null
     kappa_panel: null
     ceiling_label_target: null
@@ -27,9 +31,11 @@ types:
     annotator_creds: null
 
   legal_clause:
-    status: candidate
+    status: awaiting_source
     annotators: expert
     budget_usd: 60000
+    sample_source: null
+    sample_source_caveat: "See ADR-0014 — CUAD candidate; unresolved"
     kappa_pairwise: null
     kappa_panel: null
     ceiling_label_target: null
@@ -39,9 +45,11 @@ types:
     annotator_creds: null
 
   medical_review:
-    status: candidate
+    status: awaiting_source
     annotators: expert
     budget_usd: 60000
+    sample_source: null
+    sample_source_caveat: "See ADR-0014 — no clean proxy; MIMIC-IV credentialed; MedQA not review"
     kappa_pairwise: null
     kappa_panel: null
     ceiling_label_target: null
@@ -51,9 +59,11 @@ types:
     annotator_creds: null
 
   research_synthesis:
-    status: candidate
+    status: awaiting_source
     annotators: expert
     budget_usd: 60000
+    sample_source: null
+    sample_source_caveat: "See ADR-0014 — arxiv+citations candidate; retraction subset small"
     kappa_pairwise: null
     kappa_panel: null
     ceiling_label_target: null
