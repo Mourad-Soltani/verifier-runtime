@@ -34,9 +34,16 @@ ignore_missing_imports = true
 
 
 [tool.ruff.lint]
+# EXE001: scripts are 100755 in git; some sandboxes cannot chmod +x on disk.
+# CI checkout restores executable bit from git mode.
 ignore = ["EXE001"]
 
 [tool.ruff.lint.per-file-ignores]
+# BLE001 is intentional: the goldset isolation test must catch any
+# exception to detect isolation failures (ADR-0008).
 "tests/invariants/test_goldset_isolation.py" = ["BLE001"]
+# BLE001 is intentional: signal handling catches broadly by design.
 "src/verifier_runtime/rollback/__init__.py" = ["BLE001"]
+# SIM115 is cosmetic: post_digest opens a file for reading; a context
+# manager is optional.
 "scripts/post_digest.py" = ["SIM115"]

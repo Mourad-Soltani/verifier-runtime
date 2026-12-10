@@ -34,9 +34,16 @@ def main():
     if not args.strict:
         print("stub check: label present, skipping")
         return
+    # Stub scope — subdirectories of src/verifier_runtime/ that must be stubs
+    # during step0. goldset/ and rollback/ are real implementations (ADR-0013).
+    # This tuple is per-gate; when the gate advances, update it via ADR.
+    STUB_SCOPE_PREFIXES = (
+        "src/verifier_runtime/cascade/",
+    )
+
     failures = [
         p for p in args.paths
-        if p.startswith("src/verifier_runtime/") and not is_stub(p)
+        if p.startswith(STUB_SCOPE_PREFIXES) and not is_stub(p)
     ]
     if failures:
         print(
