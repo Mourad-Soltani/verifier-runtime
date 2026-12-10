@@ -11,6 +11,3 @@ Replay is router-only. Confusion-weighted sampling at decision boundaries, not i
 
 ## Consequences
 5% continual line moves to verification. Router retrains weekly at low budget beats quarterly at 3×.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs

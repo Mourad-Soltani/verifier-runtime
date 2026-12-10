@@ -11,6 +11,3 @@ Product-surface annotations coarser than internal verifier granularity. SLAs at 
 
 ## Consequences
 Weaker SLA, defensibility-positive. Extraction defense and warranty defense are the same move.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs

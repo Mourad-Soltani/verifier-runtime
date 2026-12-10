@@ -11,6 +11,3 @@ Hybrid — top-1 default, top-2 soft override when margin below threshold, base 
 
 ## Consequences
 Failure mode is boundary oscillation and output in neither adapter's competence region, where verifier calibration degrades. Calibration set must cover soft-override regime.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs
