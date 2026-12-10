@@ -11,6 +11,3 @@ Step0 IAA pre-check before pilot1. Two kappas — pairwise (label floor) and pan
 
 ## Consequences
 $80–150k, two weeks. Cheapest gate; can kill the program before adjudication spend on pilot1. First thing to fund.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs

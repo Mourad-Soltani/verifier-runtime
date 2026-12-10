@@ -11,6 +11,3 @@ Physical separation — separate DB, separate credentials, no write path from tr
 
 ## Consequences
 Invariant break once = all metrics fiction. Adjudicator integrity is the harder attack surface; canaries are security controls.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs

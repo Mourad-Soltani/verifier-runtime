@@ -11,6 +11,3 @@ Sub-goal checkpoints as first-class objects. Rollback at sub-goal boundaries. Ef
 
 ## Consequences
 Requires verified decomposition. Sub-goal quality load-bearing for horizon reduction, credit assignment, plan-level learning. Second bottleneck after verifier precision.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs

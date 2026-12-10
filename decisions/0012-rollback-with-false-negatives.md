@@ -11,6 +11,3 @@ r = p·g + (1−p)(1−f). P(clean) = p(1−g)(1−r^k)/(1−r). P(silent) = (1�
 
 ## Consequences
 Asymptotic p(1−g)/(1−r) is the clean-success ceiling. For p=0.99, f=g=1e-4, ~0.99949.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs

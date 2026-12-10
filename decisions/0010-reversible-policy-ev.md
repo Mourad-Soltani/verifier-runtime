@@ -11,6 +11,3 @@ Reversible-policy-EV is the rule. Commit to reversible cell; run pilot2 only if 
 
 ## Consequences
 Pilot2 authorization structural (voi_adr_committed), not boolean. Design partner funds step0 + pilot1; equity raised after step0.
-
-## References
-- Related: ARCHITECTURE.md and sibling ADRs
