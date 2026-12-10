@@ -14,3 +14,5 @@ must also touch ROADMAP.md).
 | production | certified_types_gte≥1, certified_types_moat_gte≥3, kill_signal=0, instrumentation_complete, unit_economics_measured, audit_log_schema_committed |
 
 No dates. A gate opens when its requirements are met, not when the calendar says.
+
+*step0 allowed_paths amended by ADR-0013 to include `src/verifier_runtime/goldset/` and `src/verifier_runtime/rollback/`. The `requires` list is unchanged.*
