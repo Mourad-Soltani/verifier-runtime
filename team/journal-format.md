@@ -6,7 +6,9 @@ commit body. The digest bot parses `git log`.
 
 ## Trailer format (one per commit)
 
-  Journal: gate=<gate> state="<short state>" blocker=<none|short description>
+  ```
+Journal: gate=<gate> state="<short factual state>" blocker=<none|...>
+```
 
 ## Example commit
 

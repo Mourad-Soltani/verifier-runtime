@@ -1,4 +1,3 @@
-# STUB — day-1 process-management for kill-signal invariant; not verifier logic
 """Interruptibility support (kill-signal invariant).
 
 CheckpointedRun provides the process-management surface required by

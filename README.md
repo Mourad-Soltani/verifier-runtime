@@ -16,7 +16,10 @@ or the orchestrator will fail CI by design — that is the discipline.
 1. Pull main. Pick from the open gate's allowed work.
 2. Push a commit to a feature branch — even a WIP.
 3. **Commit body must end with exactly one `Journal:` trailer:**
-       Journal: gate=<gate> state="<short factual state>" blocker=<none|...>
+
+   ```
+   Journal: gate=<gate> state="<short factual state>" blocker=<none|...>
+   ```
 4. Open PR. CI enforces gate + invariants + stub discipline + journal trailer.
 5. After merge, the digest bot parses commit trailers and posts a daily summary
    to the design-partner channel. **No journal file in the repo** — that would

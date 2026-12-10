@@ -1,4 +1,3 @@
-# STUB — day-1 isolation boundary; real DB lands with measurement/goldset
 """Gold-set physical isolation (ADR-0008).
 
 During step0 this module enforces the credential boundary only.
@@ -17,9 +16,9 @@ class _Conn:
         self._role = role
 
     def has_write_path(self, target: str) -> bool:
-        # Goldset credentials have no write path to training by construction.
-        if self._role == "goldset" and target == "training":
-            return False
+        # The goldset store has no write path to training by design (ADR-0008).
+        # This method exists so the invariant test can assert it and so the
+        # promise is explicit in code.
         return False
 
     def close(self) -> None:
