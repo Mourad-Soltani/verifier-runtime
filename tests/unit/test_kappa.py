@@ -9,11 +9,20 @@ def test_perfect_agreement():
     assert result.n == 100
 
 
-def test_random_agreement_near_zero():
-    # Alternating labels → near chance
+def test_systematic_disagreement_is_minus_one():
+    # Perfect anti-correlation → κ = -1 (not chance)
     ratings = [("yes", "no") if i % 2 == 0 else ("no", "yes") for i in range(100)]
     result = pairwise_kappa(ratings)
-    assert abs(result.kappa) < 0.15
+    assert result.kappa == -1.0
+
+
+def test_chance_agreement_near_zero():
+    # Independent 50/50 labels → κ near 0
+    rng_labels_a = (["yes"] * 25 + ["no"] * 25) * 2
+    rng_labels_b = ["yes", "no"] * 50
+    ratings = list(zip(rng_labels_a, rng_labels_b))
+    result = pairwise_kappa(ratings)
+    assert abs(result.kappa) < 0.2
 
 
 def test_panel_perfect():

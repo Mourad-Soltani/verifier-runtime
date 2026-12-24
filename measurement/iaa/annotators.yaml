@@ -1,0 +1,23 @@
+# Annotator roster for step0 IAA (ADR-0009, docs/pilot/step0-iaa-spec.md).
+# Crowd types: two independent blind annotators + one adjudicator on disagreements.
+# Expert types remain awaiting_source (ADR-0014) — no roster entries yet.
+
+types:
+  code_diff:
+    pool: crowd
+    annotators:
+      - id: crowd_a
+        role: primary
+      - id: crowd_b
+        role: primary
+      - id: crowd_adj
+        role: adjudicator
+  compliance_structured:
+    pool: crowd
+    annotators:
+      - id: crowd_a
+        role: primary
+      - id: crowd_b
+        role: primary
+      - id: crowd_adj
+        role: adjudicator

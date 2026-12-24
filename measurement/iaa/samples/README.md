@@ -77,3 +77,14 @@ Deterministic via `measurement/iaa/sample.py --type compliance_structured --n 20
 ### Next
 
 Annotation / kappa / memo pipeline for `code_diff` and `compliance_structured` only. Expert types remain `awaiting_source`.
+
+
+## Annotation pipeline (next)
+
+Roster: `measurement/iaa/annotators.yaml` (crowd primaries + adjudicator).
+Harness: `python -m measurement.iaa.annotate --all-candidates`
+Loader/kappa/memo: `python -m measurement.iaa.run_pipeline`
+
+Batches live under `measurement/iaa/annotations/<type>/`. Labels are
+human-only; the agent does not invent them. Blocker until primaries
+are filled: human annotation for `code_diff` and `compliance_structured`.
