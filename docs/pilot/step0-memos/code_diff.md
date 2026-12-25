@@ -4,13 +4,13 @@
 |---|---|
 | type | code_diff |
 | n | 200 |
-| annotators | annotator_a, annotator_b (placeholders) |
-| kappa_pairwise (95% CI) | (None, None, None, 200) |
-| kappa_panel (95% CI) | (None, None, None, 200) |
+| annotators | annotator_a, annotator_b |
+| kappa_pairwise (95% CI) | (None, None, None, 0) |
+| kappa_panel (95% CI) | (None, None, None, 0) |
 | ceiling_label_target | None |
 | ceiling_panel_target | None |
 | adjudication_resolution_rate | None |
 | verdict | deferred |
 | ci_robust | boundary |
-| commercial implication | label-target SLA (pending human labels) |
-| rationale (1 paragraph) | Annotation harness prepared; labels are null until human annotators fill measurement/iaa/annotations/. Kappa and ceilings will be computed after labels land. This memo is the skeleton. |
+| commercial implication | label-target SLA (pending full labels) |
+| rationale (1 paragraph) | No human labels yet. Annotation files contain null labels. Pipeline is ready; kappa and ceilings will be filled after annotators complete measurement/iaa/annotations/. |
