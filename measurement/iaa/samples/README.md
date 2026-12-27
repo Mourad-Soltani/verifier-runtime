@@ -77,3 +77,14 @@ Deterministic via `measurement/iaa/sample.py --type compliance_structured --n 20
 ### Next
 
 Annotation / kappa / memo pipeline for `code_diff` and `compliance_structured` only. Expert types remain `awaiting_source`.
+
+## Pipeline status (2026-12-27)
+
+`measurement/iaa/run_pipeline.py` implements the annotation → kappa → memo
+path for the two unblocked types. It currently exits blocked because all
+labels are null. Once humans fill `measurement/iaa/annotations/<type>/annotator_{a,b}.jsonl`
+with non-null labels, re-running the script will compute pairwise κ (95% CI),
+derive a conservative disagreement-based ceiling, apply the step0 decision
+rules, and rewrite the memo. Panel/adjudication remain deferred until a third
+annotator file appears. Expert types (`legal_clause`, `medical_review`,
+`research_synthesis`) stay `awaiting_source` and are untouched.
