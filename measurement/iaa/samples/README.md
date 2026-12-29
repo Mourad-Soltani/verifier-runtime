@@ -88,3 +88,13 @@ derive a conservative disagreement-based ceiling, apply the step0 decision
 rules, and rewrite the memo. Panel/adjudication remain deferred until a third
 annotator file appears. Expert types (`legal_clause`, `medical_review`,
 `research_synthesis`) stay `awaiting_source` and are untouched.
+
+## Digest webhook (2026-12-29)
+
+`DIGEST_WEBHOOK` is configured as a permanent repository secret.
+The daily-digest workflow can now post journal trailers (or silent-day alerts)
+to the configured webhook. No code change required; the secret is available
+to workflows as `${{ secrets.DIGEST_WEBHOOK }}`.
+
+Current measurement status unchanged: samples drawn (n=200 each), annotation
+pipeline ready, blocked on human labels for `code_diff` and `compliance_structured`.
